@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Post;
-use App\Models\User;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
 
 class PostController extends Controller
 {
@@ -48,20 +47,16 @@ class PostController extends Controller
         return view('posts.create');
     }
 
-    public function store(Request $request)
+    public function store(StorePostRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'excerpt' => 'nullable|string',
-            'body' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
         $slug = str()->slug($validated['title']);
 
         $request->user()->posts()->create([
             'title' => $validated['title'],
             'slug' => $slug,
-            'excerpt' => $validated['excerpt'],
+            'excerpt' => $validated['excerpt'] ?? null,
             'body' => $validated['body'],
             'published' => $request->boolean('published'),
         ]);
@@ -75,27 +70,14 @@ class PostController extends Controller
         return view('posts.edit', compact('post'));
     }
 
-    public function update(Request $request, Post $post)
+    public function update(UpdatePostRequest $request, Post $post)
     {
         // dd($request->all());
 
         Gate::authorize('update', $post);
 
-        $request->merge([
-            'slug' => str()->slug($request->input('title')),
-        ]);
-
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'excerpt' => ['nullable', 'string', 'max:500'],
-            'published' => ['nullable', 'boolean'],
-            'body' => ['required', 'string'],
-            'slug' => [
-                'required',
-                Rule::unique('posts', 'slug')->ignore($post->id),
-            ],
-        ]);
-
+        // Validate the request data
+        $validated = $request->validated();
 
         $validated['published'] = $request->boolean('published');
 
