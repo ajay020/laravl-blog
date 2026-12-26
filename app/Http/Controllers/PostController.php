@@ -9,19 +9,13 @@ use App\Http\Requests\UpdatePostRequest;
 
 class PostController extends Controller
 {
-
-    public function welcome()
-    {
-        return view('welcome');
-    }
-
     public function index()
     {
         $title = 'Latest Blog Posts';
         $posts = Post::with('user')
             ->where('published', true)
             ->latest()
-            ->paginate(3);
+            ->paginate(5);
 
         return view('home', compact('title', 'posts'));
     }
@@ -33,12 +27,6 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        // $post = Post::where('slug', $slug)
-        //     ->where('published', true)
-        //     ->firstOrFail();
-
-        // print($post);
-
         return view('posts.show', ['post' => $post]);
     }
 
