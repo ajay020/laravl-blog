@@ -6,19 +6,33 @@ use App\Models\Post;
 use Illuminate\Support\Facades\Gate;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
+use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    public function index()
+
+    public function index(Request $request)
     {
         $title = 'Latest Blog Posts';
+
+        $search = $request->input('search');
+
         $posts = Post::with('user')
             ->where('published', true)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($query) use ($search) {
+                $query->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%")
+                    ->orWhere('body', 'like', "%{$search}%");
+                });
+            })
             ->latest()
-            ->paginate(5);
+            ->paginate(5)
+            ->withQueryString();
 
-        return view('home', compact('title', 'posts'));
+        return view('home', compact('title', 'posts', 'search'));
     }
+
 
     public function about()
     {

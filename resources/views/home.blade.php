@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Home - My Blog')
@@ -28,6 +27,29 @@
             </p>
         </div>
 
+        {{-- Search --}}
+        <form action="{{ route('home') }}" method="GET" class="mb-8">
+            <div class="flex flex-col sm:flex-row gap-3">
+
+                <input type="search" name="search" value="{{ $search ?? '' }}" placeholder="Search blog posts..."
+                    class="flex-1 border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+
+                <button type="submit"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 transition">
+                    Search
+                </button>
+
+                @if (!empty($search))
+                    <a href="{{ route('home') }}"
+                        class="text-center border border-gray-300 text-gray-700 px-5 py-3 rounded-lg text-sm font-semibold hover:bg-gray-50 transition">
+                        Clear
+                    </a>
+                @endif
+
+            </div>
+        </form>
+
+
         {{-- Posts Grid --}}
         @forelse ($posts as $post)
             @if ($loop->first)
@@ -36,7 +58,8 @@
                         Featured Article
                     </p>
 
-                    <article class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
+                    <article
+                        class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
                         <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
                             <span class="font-medium text-gray-700">
                                 {{ $post->user->name }}
@@ -47,7 +70,7 @@
 
                         <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
                             <a href="{{ route('posts.show', $post->slug) }}"
-                               class="hover:text-indigo-600 transition-colors">
+                                class="hover:text-indigo-600 transition-colors">
                                 {{ $post->title }}
                             </a>
                         </h2>
@@ -57,7 +80,7 @@
                         </p>
 
                         <a href="{{ route('posts.show', $post->slug) }}"
-                           class="inline-flex items-center gap-2 mt-6 font-semibold text-indigo-600 hover:text-indigo-800">
+                            class="inline-flex items-center gap-2 mt-6 font-semibold text-indigo-600 hover:text-indigo-800">
                             Read article
                             <span aria-hidden="true">&rarr;</span>
                         </a>
@@ -82,8 +105,7 @@
                     </div>
 
                     <h3 class="text-xl font-bold text-gray-900 leading-snug">
-                        <a href="{{ route('posts.show', $post->slug) }}"
-                           class="hover:text-indigo-600 transition-colors">
+                        <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-indigo-600 transition-colors">
                             {{ $post->title }}
                         </a>
                     </h3>
@@ -93,31 +115,31 @@
                     </p>
 
                     <a href="{{ route('posts.show', $post->slug) }}"
-                       class="inline-block mt-5 font-semibold text-indigo-600 hover:text-indigo-800">
+                        class="inline-block mt-5 font-semibold text-indigo-600 hover:text-indigo-800">
                         Read more &rarr;
                     </a>
                 </article>
 
                 @if ($loop->last)
-                    </div>
-                @endif
-            @endif
+    </div>
+    @endif
+    @endif
 
-        @empty
-            <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 py-16 text-center">
-                <h2 class="text-xl font-semibold text-gray-900">
-                    No posts yet
-                </h2>
-                <p class="mt-2 text-gray-500">
-                    Check back later for new articles.
-                </p>
-            </div>
-        @endforelse
+@empty
+    <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 py-16 text-center">
+        <h2 class="text-xl font-semibold text-gray-900">
+            No posts yet
+        </h2>
+        <p class="mt-2 text-gray-500">
+            Check back later for new articles.
+        </p>
+    </div>
+    @endforelse
 
-        {{-- Pagination --}}
-        <div class="mt-12">
-            {{ $posts->links() }}
-        </div>
+    {{-- Pagination --}}
+    <div class="mt-12">
+        {{ $posts->links() }}
+    </div>
 
     </div>
 @endsection
