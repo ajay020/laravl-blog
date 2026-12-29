@@ -27,6 +27,7 @@ class StorePostRequest extends FormRequest
             'excerpt' => ['nullable', 'string', 'max:500'],
             'published' => ['nullable', 'boolean'],
             'body' => ['required', 'string'],
+            'new_tags' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

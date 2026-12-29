@@ -34,6 +34,7 @@ class UpdatePostRequest extends FormRequest
                 'required',
                 Rule::unique('posts', 'slug')->ignore($post->id),
             ],
+            'new_tags' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

@@ -71,6 +71,26 @@
                     @enderror
                 </div>
 
+
+                {{-- Add New Tags --}}
+                <div>
+                    <label for="new_tags" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Add Tags
+                    </label>
+
+                    <input type="text" name="new_tags" id="new_tags" value="{{ old('new_tags', $newTags) }}"
+                        placeholder="e.g. API Development, Testing, REST API"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+
+                    <p class="text-xs text-gray-500 mt-2">
+                        Enter multiple tags separated by commas.
+                    </p>
+
+                    @error('new_tags')
+                        <p class="text-red-600 text-sm mt-2">{{ $message }}</p>
+                    @enderror
+                </div>
+
                 {{-- Body --}}
                 <div>
                     <label for="body" class="block text-sm font-semibold text-gray-700 mb-2">
