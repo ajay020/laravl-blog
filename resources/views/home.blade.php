@@ -75,6 +75,17 @@
                             </a>
                         </h2>
 
+                        {{-- Tags --}}
+                        @if ($post->tags->isNotEmpty())
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                @foreach ($post->tags as $tag)
+                                    <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+                                        {{ $tag->name }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        @endif
+
                         <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
                             {{ $post->excerpt }}
                         </p>
@@ -109,6 +120,17 @@
                             {{ $post->title }}
                         </a>
                     </h3>
+
+                    {{-- Tags --}}
+                    @if ($post->tags->isNotEmpty())
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            @foreach ($post->tags as $tag)
+                                <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+                                    {{ $tag->name }}
+                                </span>
+                            @endforeach
+                        </div>
+                    @endif
 
                     <p class="mt-3 text-gray-600 leading-relaxed">
                         {{ $post->excerpt }}

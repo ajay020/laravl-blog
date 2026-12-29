@@ -20,7 +20,7 @@ class PostController extends Controller
 
         $search = $request->input('search');
 
-        $posts = Post::with('user')
+        $posts = Post::with(['user', 'tags'])
             ->where('published', true)
             ->when($search, function ($query, $search) {
                 $query->where(function ($query) use ($search) {

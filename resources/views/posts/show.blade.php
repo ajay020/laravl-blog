@@ -18,6 +18,17 @@
                 {{ $post->title }}
             </h1>
 
+            {{-- Tags --}}
+            @if ($post->tags->isNotEmpty())
+                <div class="flex flex-wrap gap-2 my-3">
+                    @foreach ($post->tags as $tag)
+                        <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+                            {{ $tag->name }}
+                        </span>
+                    @endforeach
+                </div>
+            @endif
+
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
                 <span>By <span class="font-medium text-gray-700">{{ $post->user->name }}</span></span>
 
