@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TagController;
 
 
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -29,6 +30,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/', [PostController::class, 'index'])->name('home');
 Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
 Route::get('/about', [PostController::class, 'about'])->name('about');
+Route::get('/tags/{tag:slug}', [TagController::class, 'show'])
+    ->name('tags.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])

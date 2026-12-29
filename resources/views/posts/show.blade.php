@@ -22,9 +22,10 @@
             @if ($post->tags->isNotEmpty())
                 <div class="flex flex-wrap gap-2 my-3">
                     @foreach ($post->tags as $tag)
-                        <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+                        <a href="{{ route('tags.show', $tag->slug) }}"
+                            class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition">
                             {{ $tag->name }}
-                        </span>
+                        </a>
                     @endforeach
                 </div>
             @endif
