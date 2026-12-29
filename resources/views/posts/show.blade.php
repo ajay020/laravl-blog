@@ -82,4 +82,70 @@
         </footer>
 
     </article>
+    {{-- Related Articles --}}
+    @if ($relatedPosts->isNotEmpty())
+        <section class="max-w-6xl mx-auto px-4 pb-12">
+
+            <div class="border-t border-gray-200 pt-10">
+
+                <div class="mb-6">
+                    <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 mb-2">
+                        Keep Reading
+                    </p>
+
+                    <h2 class="text-2xl font-bold text-gray-900">
+                        Related Articles
+                    </h2>
+
+                    <p class="mt-2 text-gray-500">
+                        More articles you might find interesting.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    @foreach ($relatedPosts as $relatedPost)
+                        <article class="rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md transition-shadow">
+
+                            <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
+                                <span>{{ $relatedPost->created_at->format('M d, Y') }}</span>
+                                <span>•</span>
+                                <span>{{ $relatedPost->user->name }}</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-gray-900 leading-snug">
+                                <a href="{{ route('posts.show', $relatedPost->slug) }}"
+                                    class="hover:text-indigo-600 transition-colors">
+                                    {{ $relatedPost->title }}
+                                </a>
+                            </h3>
+
+                            {{-- Tags --}}
+                            @if ($relatedPost->tags->isNotEmpty())
+                                <div class="flex flex-wrap gap-2 mt-3">
+                                    @foreach ($relatedPost->tags as $tag)
+                                        <a href="{{ route('tags.show', $tag->slug) }}"
+                                            class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 transition">
+                                            {{ $tag->name }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <p class="mt-3 text-gray-600 leading-relaxed">
+                                {{ $relatedPost->excerpt }}
+                            </p>
+
+                            <a href="{{ route('posts.show', $relatedPost->slug) }}"
+                                class="inline-block mt-5 font-semibold text-indigo-600 hover:text-indigo-800">
+                                Read more &rarr;
+                            </a>
+
+                        </article>
+                    @endforeach
+
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection

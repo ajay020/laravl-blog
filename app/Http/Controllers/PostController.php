@@ -44,7 +44,19 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        return view('posts.show', ['post' => $post]);
+        $post->load('tags', 'user');
+
+        $relatedPosts = Post::with(['user', 'tags'])
+            ->where('published', true)
+            ->where('id', '!=', $post->id)
+            ->whereHas('tags', function ($query) use ($post) {
+                $query->whereIn('tags.id', $post->tags->pluck('id'));
+            })
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('posts.show', compact('post', 'relatedPosts'));
     }
 
     public function create()
