@@ -35,7 +35,12 @@
                 <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
                     <span>{{ $post->created_at->format('M d, Y') }}</span>
                     <span>•</span>
-                    <span>{{ $post->user->name }}</span>
+                    <span>
+                        <a href="{{ route('authors.show', $post->user) }}"
+                            class="font-medium text-gray-700 hover:text-indigo-600 transition-colors">
+                            {{ $post->user->name }}
+                        </a>
+                    </span>
                 </div>
 
                 <h2 class="text-xl font-bold text-gray-900 leading-snug">

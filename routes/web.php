@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TagController;
@@ -15,6 +16,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::middleware('auth')->group(function () {
     Route::resource('posts', PostController::class)
         ->except(['index', 'show']);
+
+    Route::get('/authors/{user}', [AuthorController::class, 'show'])
+        ->name('authors.show');
 });
 
 // // Authenticated routes

@@ -31,7 +31,12 @@
             @endif
 
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
-                <span>By <span class="font-medium text-gray-700">{{ $post->user->name }}</span></span>
+                <span>By
+                    <a href="{{ route('authors.show', $post->user) }}"
+                        class="font-medium text-gray-700 hover:text-indigo-600 transition-colors">
+                        {{ $post->user->name }}
+                    </a>
+                </span>
 
                 <span class="text-gray-300">|</span>
 

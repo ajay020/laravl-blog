@@ -62,7 +62,10 @@
                         class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
                         <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
                             <span class="font-medium text-gray-700">
-                                {{ $post->user->name }}
+                                <a href="{{ route('authors.show', $post->user) }}"
+                                    class="font-medium text-gray-700 hover:text-indigo-600 transition-colors">
+                                    {{ $post->user->name }}
+                                </a>
                             </span>
                             <span>•</span>
                             <span>{{ $post->created_at->format('M d, Y') }}</span>
@@ -113,7 +116,10 @@
                     <div class="flex items-center gap-2 text-sm text-gray-500 mb-4">
                         <span>{{ $post->created_at->format('M d, Y') }}</span>
                         <span>•</span>
-                        <span>{{ $post->user->name }}</span>
+                        <a href="{{ route('authors.show', $post->user) }}"
+                            class="font-medium text-gray-700 hover:text-indigo-600 transition-colors">
+                            {{ $post->user->name }}
+                        </a>
                     </div>
 
                     <h3 class="text-xl font-bold text-gray-900 leading-snug">
