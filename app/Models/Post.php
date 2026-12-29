@@ -37,9 +37,13 @@ class Post extends Model
     // It allows you to customize how the model is retrieved based on the route parameter.
     public function resolveRouteBinding($value, $field = null)
     {
-        return $this->where($field ?? $this->getRouteKeyName(), $value)
-            ->where('published', true)
-            ->firstOrFail();
+        $query = $this->where($field ?? $this->getRouteKeyName(), $value);
+
+        if (! request()->routeIs('posts.edit', 'posts.update', 'posts.destroy')) {
+            $query->where('published', true);
+        }
+
+        return $query->firstOrFail();
     }
 
     // Define the relationship between the Post model and the User model

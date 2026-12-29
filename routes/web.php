@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\MyArticleController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TagController;
@@ -19,6 +20,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/authors/{user}', [AuthorController::class, 'show'])
         ->name('authors.show');
+
+    Route::get('/my-articles', [MyArticleController::class, 'index'])
+        ->name('my-articles.index');
 });
 
 // // Authenticated routes

@@ -32,6 +32,10 @@
                 </a>
 
                 @auth
+                    <a href="{{ route('my-articles.index') }}" class="text-sm text-gray-600 hover:text-blue-600 transition">
+                        My Articles
+                    </a>
+
                     <a href="{{ route('posts.create') }}"
                         class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
                         Create Post
